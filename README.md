@@ -11,15 +11,16 @@ A real-time Network Intrusion Detection System built with **Python (Scapy)** on 
 ## 1. System Demo & Screenshots
 
 ### Secured Flask SOC Dashboard (Real-time Alert Monitoring)
-<!-- Paste your Dashboard image link here -->
+![Secured Flask SOC Dashboard - Live Detections](docs/dashboard-sniffed.png)
 
 ### Live Attack Simulation & Empirical Benchmark (Kali Linux vs. Ubuntu Sensor)
-<!-- Paste your Benchmark image link here -->
+![Live Attack Simulation](docs/live_benchmark.jpg)
 
 <details>
 <summary>🔍 View Initial Baseline Dashboard State</summary>
 <br>
-<!-- Paste your Initial Baseline image link here -->
+
+![Secured Flask SOC Dashboard Baseline](docs/dashboard.png)
 </details>
 
 ---
@@ -116,15 +117,22 @@ flowchart LR
 ```
 
 ### Pipeline Stages
-1. **Continuous Integration (`ci-test-and-sast`)**
+#### 1. Continuous Integration (`ci-test-and-sast`)
    * **Trigger:** Runs on every `push` or `pull_request` to `main` or `master`.
-   * **SAST (`Bandit`):** Executes `bandit -r src/ -ll` to detect security issues (e.g., insecure hashes, hardcoded secrets, unsanitized calls).
-   * **Synthetic PCAP Regression Testing:** Generates 5 synthetic PCAP scenarios via `scripts/generate_pcaps.py` and runs `pytest -v` to verify all 3 detection rules and memory ceiling protections.
-2. **Continuous Delivery (`cd-build-and-publish`)**
+   * **SAST (`Bandit`):** 
+      * Executes `bandit -r src/ -ll` to detect security issues (e.g., insecure hashes, hardcoded secrets, unsanitized calls).
+   * **Synthetic PCAP Regression Testing:** 
+    * Generates 5 synthetic PCAP scenarios via `scripts/generate_pcaps.py` 
+     * runs `pytest -v` to verify all 3 detection rules and memory ceiling protections.
+
+#### 2. Continuous Delivery (`cd-build-and-publish`)
    * **Trigger:** Runs automatically upon merge/push to `main` or `master` (only after CI passes 100%).
-   * **Automated Container Build:** Builds Docker images for the NIDS sensor and SOC dashboard.
-   * **Container Vulnerability Scanning (`Trivy`):** Scans OS packages and application dependencies, failing the pipeline on `CRITICAL` or `HIGH` vulnerabilities.
-   * **Registry Delivery (GHCR):** Authenticates via `secrets.GITHUB_TOKEN` and pushes hardened images to GitHub Container Registry (`ghcr.io`).
+   * **Automated Container Build:** 
+    * Builds Docker images for the NIDS sensor and SOC dashboard.
+   * **Container Vulnerability Scanning (`Trivy`):** 
+    * Scans OS packages and application dependencies, failing the pipeline on `CRITICAL` or `HIGH` vulnerabilities.
+   * **Registry Delivery (GHCR):** 
+    * Authenticates via `secrets.GITHUB_TOKEN` and pushes hardened images to GitHub Container Registry (`ghcr.io`).
 
 ---
 
@@ -163,5 +171,5 @@ docker compose up --build -d
 
 ## 9. Full Documentation Guides
 
-* 📖 **Lab Setup & Deployment Guide:** Step-by-step instructions for VM networking, virtual environments, root privileges, and Kali Linux benchmark execution. <!-- Add link -->
-* 🧠 **Understanding Code & Architecture:** Deep dive into detection algorithms, double-queue pipeline mechanics, memory management, and configuration files. <!-- Add link -->
+* 📖 **[Lab Setup & Deployment Guide](docs/setup.md)**: Step-by-step instructions for VM networking, virtual environments, root privileges, and Kali Linux benchmark execution.
+* 🧠 **[Understanding Code & Architecture](docs/understanding%20code.md)**: Deep dive into detection algorithms, double-queue pipeline mechanics, memory management, and configuration files.
